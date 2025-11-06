@@ -4,7 +4,9 @@ using BookStoreAPI.Entity;
 using BookStoreAPI.Service;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Serilog;
+//using Microsoft.EntityFrameworkCore;
 
 namespace BookStoreAPI.Controllers
 {
@@ -13,11 +15,13 @@ namespace BookStoreAPI.Controllers
     public class BooksController : ControllerBase
     {
         private readonly IBookService _bookService;
+        //private readonly ILogger _logger;
 
 
-        public BooksController(IBookService bookService)
+        public BooksController(IBookService bookService, ILogger<BooksController>logger)
         {
             _bookService = bookService;
+            //_logger = logger;
         }
 
         [HttpGet]
